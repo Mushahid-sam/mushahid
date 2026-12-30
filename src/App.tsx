@@ -8,7 +8,6 @@ import {
   Check,
   Copy,
   Download,
-  Expand,
   ExternalLink,
   FlaskConical,
   Globe,
@@ -111,7 +110,6 @@ export default function App() {
 
   const primaryProjects = FEATURED_PROJECTS.filter((p) => p.tier === 'primary');
   const secondaryProjects = FEATURED_PROJECTS.filter((p) => p.tier === 'secondary');
-  const heroFigure = FEATURED_PROJECTS[0]?.figures.find((fig) => fig.id === 'fig-vorticity') ?? null;
 
   return (
     <div id="top" className="min-h-screen bg-[#F4F6F8] text-[#263445] lg:flex">
@@ -197,8 +195,8 @@ export default function App() {
                 <span>Contact Me</span>
               </button>
             </div>
-            <p className="no-print mt-2.5 font-mono text-[11px] text-[#516173]">
-              Note: CV download is intentionally inactive until an official CV PDF is attached.
+            <p className="no-print mt-2.5 text-[12px] text-[#516173]">
+              CV download activates once a CV PDF file is provided.
             </p>
 
             {/* Concise Quantitative Highlights Row */}
@@ -240,33 +238,6 @@ export default function App() {
                 <p className="text-[12px] text-[#516173]">3.39× passive @ Re=288,518</p>
               </div>
             </div>
-
-            {/* Featured CFD Figure from Uploaded Portfolio */}
-            {heroFigure && (
-              <figure className="mt-8 rounded-lg border border-[#CFD8E2] bg-white overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setLightboxFigure(heroFigure)}
-                  className="group relative block w-full bg-white text-left focus-visible:outline-offset-[-2px]"
-                  aria-label={`Enlarge ${heroFigure.label}`}
-                >
-                  <img
-                    src={heroFigure.src}
-                    alt={heroFigure.alt}
-                    className="w-full max-h-[300px] sm:max-h-[340px] object-contain bg-white transition-transform duration-300 group-hover:scale-[1.01]"
-                  />
-                  <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded bg-[#10243A]/85 px-2.5 py-1 font-mono text-[10.5px] text-white opacity-85 group-hover:opacity-100 transition-opacity">
-                    <Expand className="h-3 w-3" />
-                    Enlarge Figure
-                  </span>
-                </button>
-                <figcaption className="border-t border-[#EDF1F5] bg-[#FAFBFD] px-4 py-2.5 text-[12px] leading-relaxed text-[#516173]">
-                  <span className="font-mono font-semibold text-[#173B5E]">{heroFigure.label}</span>
-                  <span className="mx-1.5 text-[#9AA8B8]">—</span>
-                  <span>{heroFigure.caption}</span>
-                </figcaption>
-              </figure>
-            )}
           </section>
 
           {/* ABOUT ME */}
